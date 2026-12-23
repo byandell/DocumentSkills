@@ -1,0 +1,36 @@
+---
+name: check-links
+description: >-
+  Audit external HTTP/HTTPS URLs, internal relative Markdown links, and inbound
+  cross-repo references before moving or removing documentation files. Use when
+  the user asks to check broken links, audit URLs, or back-trace inbound links.
+---
+
+# Check Links & Audit Broken References
+
+Companion guide: [Check Links](https://byandell.github.io/DocumentTools/prompts/check_links/).
+
+Bundled scripts in this skill directory (`<skill-dir>/scripts/`):
+- `scripts/check_links.py` — External HTTP/HTTPS URL auditor with optional Wayback Machine lookup.
+- `scripts/check_inbound_links.py` — Cross-repo inbound link back-tracer.
+- `scripts/add_glyphs.py` — Helper for annotating verified/paywalled links.
+
+## Steps
+
+1. **External URL Audit**:
+   - Run `python3 <skill-dir>/scripts/check_links.py` from the target repository root (or `--file <path>` for a single document).
+   - Optional flags: `--ignore-ssl`, `--threads 30`, `--timeout 5`, `--wayback-year <YYYY>`, `--report <path>`.
+   - Inspect `link_check_report.md` (gitignored) for status codes `>= 400`, timeouts, or SSL errors.
+2. **Categorize & Resolve Broken URLs**:
+   - **Slug/structure change (404)**: Search the root domain for the moved page and update the URL.
+   - **Bot-blocked / paywalled but valid**: Verify in a browser or mark with `⚠️` rather than deleting.
+   - **Permanently dead**: Replace with a Wayback Machine snapshot (`--wayback-year`) or remove after confirming with the user.
+   - **Never hallucinate replacement URLs**; only use empirically verified URLs.
+3. **Internal Relative Link Audit**:
+   - Verify all relative `.md`, `.html`, and `#anchor` links resolve to existing files and headings.
+4. **Back-Trace Inbound Links Before Moving or Removing Files**:
+   - Run `python3 <skill-dir>/scripts/check_inbound_links.py` or search local repos (`grep -rn "<filename>" .`) and GitHub (`owner:<org> "<filename>"`) to find inbound links before deleting or renaming pages.
+
+## Verification
+
+- Re-run `python3 <skill-dir>/scripts/check_links.py --file <edited-file>` (or full scan) and confirm resolved links return HTTP `< 400` or exit code `0`.

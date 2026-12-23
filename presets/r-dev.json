@@ -1,0 +1,12 @@
+{
+  "entries": [
+    {
+      "path": "../skills",
+      "include_only": [
+        "r-workflow-package",
+        "version-r-history",
+        "volcano-plot"
+      ]
+    }
+  ]
+}

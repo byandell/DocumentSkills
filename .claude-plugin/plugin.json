@@ -1,0 +1,11 @@
+{
+  "name": "document-skills",
+  "description": "Portable Agent Skills for Markdown/Just-the-Docs documentation, link auditing, Quarto slide decks, CRAFT AGENTS.md scaffolding, and R/Shiny workflows.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Brian Yandell",
+    "url": "https://github.com/byandell"
+  },
+  "homepage": "https://byandell.github.io/DocumentTools/AI/skills/",
+  "repository": "https://github.com/byandell/DocumentSkills"
+}
