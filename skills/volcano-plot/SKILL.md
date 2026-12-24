@@ -10,7 +10,9 @@ description: >-
 
 # Interactive Volcano Plot in R (`plotly`, `limma`, `bslib`)
 
-Companion guides: [Volcano Plot Guide](https://byandell.github.io/DocumentTools/datasci/volcano/) (scientist workflow & $p$/$q$ guidance) and [R Volcano Blueprints](https://byandell.github.io/DocumentTools/R/visualize/volcano/) (`plotly`/`limma`/`bslib` blueprints).
+## Execution Scope
+
+- **Self-contained**: Use only this `SKILL.md` and files inside the active repository. Do **not** inspect sibling repositories or fetch the companion guide URLs below.
 
 ## Steps
 
@@ -35,3 +37,7 @@ Companion guides: [Volcano Plot Guide](https://byandell.github.io/DocumentTools/
 
 - Check R syntax cleanly (`Rscript --vanilla -e "parse(file = 'R/volcano_module.R')"`).
 - Report feature counts (Up / Down / NS) under both BH `q` and raw `p` thresholds, and confirm the standalone HTML or Shiny app launches without errors.
+
+## Further Reading (Human Reference — Do Not Fetch)
+
+- [Volcano Plot Guide](https://byandell.github.io/DocumentTools/datasci/volcano/) and [R Volcano Blueprints](https://byandell.github.io/DocumentTools/R/visualize/volcano/)

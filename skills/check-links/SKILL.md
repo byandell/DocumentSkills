@@ -8,12 +8,9 @@ description: >-
 
 # Check Links & Audit Broken References
 
-Companion guide: [Check Links](https://byandell.github.io/DocumentTools/prompts/check_links/).
+## Execution Scope
 
-Bundled scripts in this skill directory (`<skill-dir>/scripts/`):
-- `scripts/check_links.py` — External HTTP/HTTPS URL auditor with optional Wayback Machine lookup.
-- `scripts/check_inbound_links.py` — Cross-repo inbound link back-tracer.
-- `scripts/add_glyphs.py` — Helper for annotating verified/paywalled links.
+- **Self-contained**: Use only this `SKILL.md`, its bundled `scripts/` (`scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py`), and files in the active repository. Do **not** inspect sibling repositories (unless explicitly back-tracing inbound cross-repo links) or fetch the companion guide URL below.
 
 ## Steps
 
@@ -34,3 +31,7 @@ Bundled scripts in this skill directory (`<skill-dir>/scripts/`):
 ## Verification
 
 - Re-run `python3 <skill-dir>/scripts/check_links.py --file <edited-file>` (or full scan) and confirm resolved links return HTTP `< 400` or exit code `0`.
+
+## Further Reading (Human Reference — Do Not Fetch)
+
+- [Check Links](https://byandell.github.io/DocumentTools/prompts/check_links/)

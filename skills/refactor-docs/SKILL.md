@@ -9,7 +9,9 @@ description: >-
 
 # Refactor Markdown & Just-the-Docs Documentation
 
-Companion guides: [Refactor Docs](https://byandell.github.io/DocumentTools/prompts/refactor/) and [Just-the-Docs](https://byandell.github.io/DocumentTools/prompts/justthedocs/).
+## Execution Scope
+
+- **Self-contained**: Use only this `SKILL.md` and files inside the active repository (plus the `check-links` skill if auditing external URLs). Do **not** inspect sibling repositories or fetch the companion guide URLs below.
 
 ## Steps (Phased — Report Out Between Phases)
 
@@ -29,3 +31,7 @@ Companion guides: [Refactor Docs](https://byandell.github.io/DocumentTools/promp
 ## Verification
 
 - Confirm every modified `.md` file has exactly one `# H1` title, valid frontmatter, and zero broken relative links.
+
+## Further Reading (Human Reference — Do Not Fetch)
+
+- [Refactor Docs](https://byandell.github.io/DocumentTools/prompts/refactor/) and [Just-the-Docs](https://byandell.github.io/DocumentTools/prompts/justthedocs/)

@@ -9,7 +9,9 @@ description: >-
 
 # Refactor R Workflow into a Modular R Package
 
-Companion guide: [R Workflow Packaging](https://byandell.github.io/DocumentTools/prompts/workflow/).
+## Execution Scope
+
+- **Self-contained**: Use only this `SKILL.md` and files inside the active repository. Do **not** inspect sibling repositories or fetch the companion guide URL below.
 
 ## Steps
 
@@ -33,3 +35,7 @@ Companion guide: [R Workflow Packaging](https://byandell.github.io/DocumentTools
 
 - Run `devtools::document()` and `devtools::check()` (or `devtools::load_all()` + tests), fixing any warnings or namespace issues.
 - Ask the user before running `inst/scripts/analyze_<basename>.R` on real datasets.
+
+## Further Reading (Human Reference — Do Not Fetch)
+
+- [R Workflow Packaging](https://byandell.github.io/DocumentTools/prompts/workflow/)

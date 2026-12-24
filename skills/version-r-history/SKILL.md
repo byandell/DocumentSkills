@@ -9,7 +9,9 @@ description: >-
 
 # Reconstruct Git History from Versioned R Files
 
-Companion guide: [Version GitHub Docs](https://byandell.github.io/DocumentTools/prompts/github/).
+## Execution Scope
+
+- **Self-contained**: Use only this `SKILL.md` and files/Git history inside the active repository. Do **not** inspect sibling repositories or fetch the companion guide URL below.
 
 ## Safety Rules
 
@@ -33,3 +35,7 @@ Companion guide: [Version GitHub Docs](https://byandell.github.io/DocumentTools/
 ## Verification
 
 - Run `git log --stat -- <basename>.R` to confirm commits appear in `v1 → vN` order with original dates and all `*_v*.R` files remain untouched.
+
+## Further Reading (Human Reference — Do Not Fetch)
+
+- [Version GitHub Docs](https://byandell.github.io/DocumentTools/prompts/github/)

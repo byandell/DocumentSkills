@@ -8,9 +8,9 @@ description: >-
 
 # Quarto Slide Decks (RevealJS & PowerPoint)
 
-Companion guide: [Quarto Slide Decks](https://byandell.github.io/DocumentTools/prompts/quarto/).
+## Execution Scope
 
-Bundled theme asset in this skill directory: `assets/custom.scss`. If the target repository does not already have a `custom.scss` beside its `.qmd` deck, copy `<skill-dir>/assets/custom.scss` into the deck's folder (or reference it in `theme:`).
+- **Self-contained**: Use only this `SKILL.md`, its bundled theme `assets/custom.scss`, and files in the active repository. Do **not** inspect sibling repositories or fetch the companion guide URL below. If the target repository lacks a `custom.scss` beside its `.qmd` deck, copy `<skill-dir>/assets/custom.scss` into the deck's folder.
 
 ## Steps (RevealJS Slide Decks)
 
@@ -31,3 +31,7 @@ Bundled theme asset in this skill directory: `assets/custom.scss`. If the target
 ## Steps (Automated `.pptx` from R Pipelines)
 
 - Generate PNG figures from the R pipeline first, then author a `.qmd` with `format: pptx`, a title slide, a TOC slide, and one figure/caption per slide, and verify with `quarto render <deck>.qmd`.
+
+## Further Reading (Human Reference — Do Not Fetch)
+
+- [Quarto Slide Decks](https://byandell.github.io/DocumentTools/prompts/quarto/)
