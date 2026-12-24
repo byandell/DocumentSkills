@@ -34,4 +34,4 @@ description: >-
 
 ## Further Reading (Human Reference — Do Not Fetch)
 
-- [Check Links](https://byandell.github.io/DocumentTools/prompts/check_links/)
+- [Check Links](https://byandell.github.io/DocumentTools/AI/prompts/check_links/)

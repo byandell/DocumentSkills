@@ -38,4 +38,4 @@ description: >-
 
 ## Further Reading (Human Reference — Do Not Fetch)
 
-- [R Workflow Packaging](https://byandell.github.io/DocumentTools/prompts/workflow/)
+- [R Workflow Packaging](https://byandell.github.io/DocumentTools/AI/prompts/workflow/)

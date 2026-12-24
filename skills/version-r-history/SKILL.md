@@ -38,4 +38,4 @@ description: >-
 
 ## Further Reading (Human Reference — Do Not Fetch)
 
-- [Version GitHub Docs](https://byandell.github.io/DocumentTools/prompts/github/)
+- [Version GitHub Docs](https://byandell.github.io/DocumentTools/AI/prompts/github/)

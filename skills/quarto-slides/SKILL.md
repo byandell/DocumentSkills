@@ -34,4 +34,4 @@ description: >-
 
 ## Further Reading (Human Reference — Do Not Fetch)
 
-- [Quarto Slide Decks](https://byandell.github.io/DocumentTools/prompts/quarto/)
+- [Quarto Slide Decks](https://byandell.github.io/DocumentTools/AI/prompts/quarto/)

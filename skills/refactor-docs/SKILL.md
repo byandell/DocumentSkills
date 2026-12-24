@@ -34,4 +34,4 @@ description: >-
 
 ## Further Reading (Human Reference — Do Not Fetch)
 
-- [Refactor Docs](https://byandell.github.io/DocumentTools/prompts/refactor/) and [Just-the-Docs](https://byandell.github.io/DocumentTools/prompts/justthedocs/)
+- [Refactor Docs](https://byandell.github.io/DocumentTools/AI/prompts/refactor/) and [Just-the-Docs](https://byandell.github.io/DocumentTools/AI/prompts/justthedocs/)
