@@ -11,7 +11,7 @@ description: >-
 
 ## Execution Scope
 
-- **Self-contained**: Use only this `SKILL.md` and files/Git history inside the active repository. Do **not** inspect sibling repositories or fetch the companion guide URL below.
+- **Self-contained**: Use only this `SKILL.md`, `references/git-timestamp-pattern.md`, and files/Git history inside the active repository. Resolve `<skill-dir>` as the directory containing this `SKILL.md`; do **not** search parent directories, inspect sibling repositories, or fetch the companion guide URL below.
 
 ## Safety Rules
 
@@ -28,7 +28,8 @@ description: >-
    - If no `v1` file exists but `<basename>.R` does, copy `<basename>.R` to `<basename>_v1.R` (or `<basename> v1.R` matching the set's naming style).
    - If `v1` already exists, prepare to copy `v1` onto `<basename>.R` as the first commit.
 3. **Build Ordered Commit Sequence**:
-   - For each version `vN` (`N = 1, 2, 3, ...`) in ascending order:
+   - Read `references/git-timestamp-pattern.md` for exact macOS/Linux/PowerShell timestamp extraction and commit commands.
+   - For each version `vN` (`N = 1, 2, 3, ...`) in ascending numeric order:
      - Copy `vN` to `<basename>.R`.
      - Stage and commit `<basename>.R` with message `vN` and both `GIT_AUTHOR_DATE` and `GIT_COMMITTER_DATE` set to the `vN` file's original creation/modification timestamp.
 

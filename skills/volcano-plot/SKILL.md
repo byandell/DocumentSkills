@@ -12,7 +12,7 @@ description: >-
 
 ## Execution Scope
 
-- **Self-contained**: Use only this `SKILL.md` and files inside the active repository. Do **not** inspect sibling repositories or fetch the companion guide URLs below.
+- **Self-contained**: Use only this `SKILL.md`, `references/blueprints.md`, and files inside the active repository. Resolve `<skill-dir>` as the directory containing this `SKILL.md`; do **not** search parent directories, inspect sibling repositories, or fetch the companion guide URLs below.
 
 ## Steps
 
@@ -23,6 +23,7 @@ description: >-
      - **Mode B (Expression/intensity matrix + sample groups)**: Fit `limma::lmFit()` → `limma::contrasts.fit()` → `limma::eBayes()` → `limma::topTable(..., number = Inf, adjust.method = "BH")`.
    - Confirm thresholds (defaults: BH FDR `q < 0.05`, `|log2FC| >= 1.0`) and deliverable type (standalone HTML, `bslib` Shiny module/app, or both).
 2. **Prepare Data Safely**:
+   - Read `references/blueprints.md` for reference implementations of `prep_volcano_data()`, `make_volcano_plotly()`, and `volcanoUI()` / `volcanoServer()`.
    - Filter `NA` rows in `logFC` or `p_value`, clamp `p` and `q` at `1e-300` before `-log10()` to avoid `Inf`, and keep both raw `p_value` and BH `q_value` for hover tooltips.
    - Use explicit package namespacing (`pkg::func()`), native pipes (`|>`), and safe regex filtering (`!grepl(...)`).
 3. **Build Interactive Plotly Widget (`make_volcano_plotly()`)**:

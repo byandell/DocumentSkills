@@ -1,0 +1,60 @@
+---
+title: "Deck Title"
+subtitle: "Subtitle or Context"
+author: "Author Name"
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    slide-number: true
+    show-slide-number: all
+    embed-resources: true
+    history: false
+    footer: "Deck Title"
+---
+
+## Outline {#outline}
+
+1. [Section One](#section-one)
+2. [Section Two](#section-two)
+3. [Summary](#summary)
+
+# Section One {#section-one background-color="#e0f2fe"}
+
+## Dense Two-Column Slide {.compact-slide}
+
+::: {.columns}
+::: {.column width="50%"}
+### Key Concept
+- Concise point A
+- Concise point B
+:::
+::: {.column width="50%"}
+### Example
+- Concrete takeaway 1
+- Concrete takeaway 2
+:::
+:::
+
+# Section Two {#section-two background-color="#e0f2fe"}
+
+## Callout Highlight {.compact-slide}
+
+::: {.callout-note}
+Use `custom.scss` classes (`.compact-slide`, `.columns`) to prevent vertical overflow or SVG clipping.
+:::
+
+# Summary {#summary background-color="#e0f2fe"}
+
+## Next Steps
+
+- Verify `quarto render <deck>.qmd` exits with code `0`.
+- Check that Slide 2 `#anchor` links match rendered `section id="..."` attributes.
+
+<!--
+Minimal PowerPoint (.pptx) YAML header alternative:
+---
+title: "Deck Title"
+author: "Author Name"
+format: pptx
+---
+-->

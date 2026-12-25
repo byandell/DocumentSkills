@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Inbound Deep-Link Checker for DocumentTools.
+Inbound Deep-Link Checker for Static / Jekyll Documentation Sites.
 
-Scans sibling repositories (e.g., ~/Documents/GitHub) for links pointing to
-https://byandell.github.io/DocumentTools/... and validates every target path,
-redirect_from alias, and #anchor against the local DocumentTools repository.
+Scans a specified directory of repositories for absolute links pointing to a
+target site's published base URL and validates every target path, redirect_from
+alias, and #anchor against the local target repository.
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ DOC_EXTENSIONS = {".md", ".qmd", ".Rmd", ".html"}
 
 @dataclass(frozen=True)
 class RouteEntry:
-    """Represents a published route in DocumentTools."""
+    """Represents a published route in the target repository."""
 
     source_file: Path
     canonical_route: str
@@ -124,8 +124,25 @@ def normalize_route(path: str) -> str:
     return path
 
 
+def infer_base_url(target_repo: Path) -> str | None:
+    """Infer published base URL from _config.yml (url + baseurl) if present."""
+    config_path = target_repo / "_config.yml"
+    if not config_path.exists():
+        return None
+    cfg_text = config_path.read_text(encoding="utf-8", errors="ignore")
+    url_match = re.search(r'^\s*url:\s*["\']?([^"\'\s#]+)["\']?', cfg_text, re.MULTILINE)
+    if not url_match:
+        return None
+    site_url = url_match.group(1).rstrip("/")
+    base_match = re.search(
+        r'^\s*baseurl:\s*["\']?([^"\'\s#]*)["\']?', cfg_text, re.MULTILINE
+    )
+    baseurl = base_match.group(1).strip("/") if base_match else ""
+    return f"{site_url}/{baseurl}" if baseurl else site_url
+
+
 def build_route_index(target_repo: Path) -> dict[str, RouteEntry]:
-    """Index canonical routes, redirect_from routes, and static HTML files in DocumentTools."""
+    """Index canonical routes, redirect_from routes, and static HTML files in target_repo."""
     index: dict[str, RouteEntry] = {}
     config_path = target_repo / "_config.yml"
     pretty_mode = False
@@ -217,7 +234,7 @@ def scan_inbound_links(
             continue
         try:
             file_path.resolve().relative_to(target_resolved)
-            continue  # Skip files inside DocumentTools itself
+            continue  # Skip files inside target repository itself
         except ValueError:
             pass
 
@@ -253,7 +270,7 @@ def scan_inbound_links(
                             line_num=line_num,
                             url=raw_url,
                             status="BROKEN_PATH",
-                            note="Target route not found in DocumentTools",
+                            note="Target route not found in target repository",
                         )
                     )
                 elif fragment and entry.anchors and fragment not in entry.anchors:
@@ -327,24 +344,24 @@ def format_markdown_report(findings: list[Finding], show_ok: bool = False) -> st
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse CLI arguments."""
     parser = argparse.ArgumentParser(
-        description="Validate inbound deep links from sibling repos into DocumentTools."
+        description="Validate inbound deep links from other repos into a target documentation repo."
     )
     parser.add_argument(
         "--target-repo",
         type=Path,
         default=Path("."),
-        help="Path to the DocumentTools repository (default: current directory).",
+        help="Path to the target documentation repository (default: current directory).",
     )
     parser.add_argument(
         "--scan-dir",
         type=Path,
-        default=Path(".."),
-        help="Parent directory containing sibling repositories to scan (default: ..).",
+        required=True,
+        help="Directory containing repositories to scan for inbound links (required; e.g., ..).",
     )
     parser.add_argument(
         "--base-url",
-        default="https://byandell.github.io/DocumentTools",
-        help="Published base URL of DocumentTools.",
+        default=None,
+        help="Published base URL of the target site (auto-detected from _config.yml if omitted).",
     )
     parser.add_argument(
         "--report",
@@ -363,8 +380,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     """CLI entry point."""
     args = parse_args(argv)
+    base_url = args.base_url or infer_base_url(args.target_repo)
+    if not base_url:
+        print(
+            "Error: --base-url is required (could not infer url/baseurl from _config.yml).",
+            file=sys.stderr,
+        )
+        return 2
     index = build_route_index(args.target_repo)
-    findings = scan_inbound_links(args.scan_dir, args.target_repo, args.base_url, index)
+    findings = scan_inbound_links(args.scan_dir, args.target_repo, base_url, index)
     report_text = format_markdown_report(findings, show_ok=args.show_ok)
     print(report_text)
     if args.report:

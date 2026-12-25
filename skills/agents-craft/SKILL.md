@@ -10,7 +10,7 @@ description: >-
 
 ## Execution Scope
 
-- **Self-contained**: Use only this `SKILL.md`, the bundled archetype templates in `references/templates.md`, and files inside the active repository. Do **not** inspect sibling repositories (such as `DocumentTools`), fetch external URLs, or run `git log`.
+- **Self-contained**: Use only this `SKILL.md`, `references/templates.md`, and files inside the active repository. Resolve `<skill-dir>` as the directory containing this `SKILL.md`; do **not** inspect sibling repositories, search outside the workspace, fetch external URLs, or run `git log`.
 
 ## Steps
 
@@ -22,7 +22,7 @@ description: >-
    - Read `references/templates.md` in this skill directory for the matching CRAFT template and adapt it strictly to files and commands that actually exist in the repository.
    - Because `AGENTS.md` loads on every turn, keep it tight, imperative, and organized into the 5 **CRAFT** sections: **Context**, **Role**, **Action & Verification**, **Format & Conventions**, **Tone & Collaboration**.
 3. **Check Cascading Rules**:
-   - Do not duplicate universal rules already in `~/.agents/AGENTS.md`.
+   - Do not duplicate universal rules already present in any user-level global instructions file (e.g., `~/.agents/AGENTS.md`) if already known—do not search outside the workspace.
    - If the repo uses `.agents/AGENTS.md` or `docs/AGENTS.md` alongside root `AGENTS.md`, use the 2-line pointer pattern from `references/templates.md`.
    - If the repo is a Just-the-Docs Jekyll site, include `nav_exclude: true` in YAML frontmatter.
 

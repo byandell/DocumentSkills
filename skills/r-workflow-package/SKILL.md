@@ -11,7 +11,7 @@ description: >-
 
 ## Execution Scope
 
-- **Self-contained**: Use only this `SKILL.md` and files inside the active repository. Do **not** inspect sibling repositories or fetch the companion guide URL below.
+- **Self-contained**: Use only this `SKILL.md`, `references/templates.md`, and files inside the active repository. Resolve `<skill-dir>` as the directory containing this `SKILL.md`; do **not** search parent directories, inspect sibling repositories, or fetch the companion guide URL below.
 
 ## Steps
 
@@ -25,7 +25,7 @@ description: >-
    - Use safe vector subsetting (`!grepl(...)` or `grep(..., invert = TRUE)` — never `!grep(...)`).
    - Centralize shared constants in `R/common.R` if not already present.
 3. **Return Structured S3 Objects**:
-   - Return an S3 object of class `<basename>_analysis` from the main run function, with `print`, `summary`, and `plot` methods in `R/<basename>.R`.
+   - Use `references/templates.md` as the skeleton for returning an S3 object of class `<basename>_analysis` with `print`, `summary`, and `plot` methods in `R/<basename>.R`.
    - Keep side-effect file writes (`write.csv`, `ggsave`) out of library functions and inside the entry script.
 4. **Create Entry Script & Optional Explorer**:
    - Create `inst/scripts/analyze_<basename>.R` to handle paths, call `R/` functions, and save deliverables (CSV/PDF/PNG).

@@ -10,7 +10,7 @@ description: >-
 
 ## Execution Scope
 
-- **Self-contained**: Use only this `SKILL.md`, its bundled `scripts/` (`scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py`), and files in the active repository. Do **not** inspect sibling repositories (unless explicitly back-tracing inbound cross-repo links) or fetch the companion guide URL below.
+- **Self-contained**: Use only this `SKILL.md`, its bundled `scripts/` (`scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py`), and files in the active repository. Resolve `<skill-dir>` as the directory containing this `SKILL.md`; do **not** search parent directories, inspect sibling repositories (unless the user explicitly asks to back-trace inbound links and provides `--scan-dir`), or fetch the companion guide URL below.
 
 ## Steps
 
@@ -25,8 +25,9 @@ description: >-
    - **Never hallucinate replacement URLs**; only use empirically verified URLs.
 3. **Internal Relative Link Audit**:
    - Verify all relative `.md`, `.html`, and `#anchor` links resolve to existing files and headings.
-4. **Back-Trace Inbound Links Before Moving or Removing Files**:
-   - Run `python3 <skill-dir>/scripts/check_inbound_links.py` or search local repos (`grep -rn "<filename>" .`) and GitHub (`owner:<org> "<filename>"`) to find inbound links before deleting or renaming pages.
+4. **Back-Trace Inbound Links Before Moving or Removing Files (Opt-In)**:
+   - Within the active repo, search with `grep -rn "<filename>" .`.
+   - Only when the user explicitly requests cross-repo inbound checking, run `python3 <skill-dir>/scripts/check_inbound_links.py --scan-dir <parent-dir> [--base-url <url>]` (auto-detects `--base-url` from `_config.yml` when present).
 
 ## Verification
 
