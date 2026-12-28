@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "path": "../skills",
+      "include_only": [
+        "agents-craft",
+        "devel-guide",
+        "move-github-repo",
+        "repo-design-audit"
+      ]
+    }
+  ]
+}

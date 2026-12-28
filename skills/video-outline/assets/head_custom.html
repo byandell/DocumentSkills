@@ -1,0 +1,108 @@
+<script>
+// Lazy-load YouTube IFrame API only on pages containing #yt-player.
+(function () {
+  var iframe = document.getElementById("yt-player");
+  if (!iframe) return;
+
+  var speakers = {{ page.speakers | jsonify }};
+  var match = (iframe.getAttribute("src") || "").match(/\/embed\/([A-Za-z0-9_-]{11})/);
+  var videoId = match ? match[1] : null;
+  var player = null;
+  var pollTimer = null;
+  var speakerEl = null;
+
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    var h = Math.floor(sec / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    return [h, m, s].map(function (v) { return String(v).padStart(2, "0"); }).join(":");
+  }
+
+  function parseTimestamp(url) {
+    try {
+      var u = new URL(url, window.location.href);
+      var id = u.hostname.includes("youtu.be") ? u.pathname.slice(1) : u.searchParams.get("v");
+      var t = u.searchParams.get("t");
+      if (!t) return null;
+      var sec = parseInt(t.replace(/s$/i, ""), 10);
+      return Number.isFinite(sec) ? { id: id, seconds: sec } : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function updateSpeaker(sec) {
+    if (!Array.isArray(speakers) || !speakers.length || !speakerEl) return;
+    var active = null;
+    for (var i = 0; i < speakers.length; i++) {
+      if (sec >= speakers[i][0]) active = speakers[i];
+      else break;
+    }
+    if (!active) {
+      speakerEl.innerHTML = "<strong>Current speaker:</strong> — | " + fmtTime(sec);
+      return;
+    }
+    speakerEl.innerHTML =
+      "<strong>Current speaker:</strong> " + active[1] +
+      ' (<a href="#yt-player" data-seek="' + active[0] + '">since ' + fmtTime(active[0]) + "</a>) | " +
+      fmtTime(sec);
+  }
+
+  if (Array.isArray(speakers) && speakers.length) {
+    speakerEl = document.createElement("p");
+    speakerEl.id = "yt-speaker";
+    iframe.insertAdjacentElement("afterend", speakerEl);
+    speakerEl.addEventListener("click", function (e) {
+      var a = e.target.closest("a[data-seek]");
+      if (!a || !player) return;
+      e.preventDefault();
+      var s = parseInt(a.getAttribute("data-seek"), 10);
+      player.seekTo(s, true);
+      player.playVideo();
+      updateSpeaker(s);
+    });
+    updateSpeaker(0);
+  }
+
+  document.querySelectorAll('a[href*="youtube.com"], a[href*="youtu.be"]').forEach(function (a) {
+    var parsed = parseTimestamp(a.href);
+    if (parsed && videoId && parsed.id === videoId) {
+      a.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 || !player) return;
+        e.preventDefault();
+        player.seekTo(parsed.seconds, true);
+        player.playVideo();
+        iframe.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        updateSpeaker(parsed.seconds);
+      });
+    } else if (!a.getAttribute("target")) {
+      a.setAttribute("target", "video-external");
+      a.setAttribute("rel", "noopener");
+    }
+  });
+
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player("yt-player", {
+      events: {
+        onStateChange: function (e) {
+          if (e.data === YT.PlayerState.PLAYING) {
+            if (!pollTimer) {
+              pollTimer = setInterval(function () {
+                if (player && player.getCurrentTime) updateSpeaker(player.getCurrentTime());
+              }, 500);
+            }
+          } else if (pollTimer) {
+            clearInterval(pollTimer);
+            pollTimer = null;
+          }
+        }
+      }
+    });
+  };
+
+  var tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+})();
+</script>

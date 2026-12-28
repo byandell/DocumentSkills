@@ -3,7 +3,9 @@
     {
       "path": "../skills",
       "include_only": [
+        "nested-design",
         "r-workflow-package",
+        "shiny-gallery",
         "version-r-history",
         "volcano-plot"
       ]

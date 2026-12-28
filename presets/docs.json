@@ -5,7 +5,9 @@
       "include_only": [
         "check-links",
         "quarto-slides",
-        "refactor-docs"
+        "refactor-docs",
+        "render-rmd-pages",
+        "video-outline"
       ]
     }
   ]

@@ -126,8 +126,8 @@ def validate_skill(skill_dir: Path) -> list[str]:
         for pattern, label in FORBIDDEN_PATTERNS:
             if pattern.search(content):
                 errors.append(f"{file_path}: contains forbidden {label}")
-        if file_path.suffix == ".py" and "DocumentTools" in content:
-            errors.append(f"{file_path}: Python script hardcodes 'DocumentTools'")
+        if file_path.suffix in {".py", ".R"} and "DocumentTools" in content:
+            errors.append(f"{file_path}: {file_path.suffix} script hardcodes 'DocumentTools'")
 
     return errors
 
