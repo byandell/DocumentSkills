@@ -44,7 +44,7 @@ Point `~/.agents/skills.json` (`%USERPROFILE%\.agents\skills.json` on Windows, s
 
 | Skill | Purpose | Bundled Assets | Companion Guide (`DocumentTools`) |
 | :--- | :--- | :--- | :--- |
-| [`agents-craft`](skills/agents-craft/SKILL.md) | Scaffold or refine a concise project `AGENTS.md` (CRAFT framework) | `references/templates.md` | [AI Agents](https://byandell.github.io/DocumentTools/AI/agents/), [CRAFT Templates](https://byandell.github.io/DocumentTools/AI/prompts/agents_craft_templates/) |
+| [`agents-craft`](skills/agents-craft/SKILL.md) | Scaffold or refine a concise project `AGENTS.md` (CRAFT framework) | `references/templates.md` | [AI Agents](https://byandell.github.io/DocumentTools/AI/context/agents/), [CRAFT Templates](https://byandell.github.io/DocumentTools/AI/prompts/agents_craft_templates/) |
 | [`check-links`](skills/check-links/SKILL.md) | Audit external URLs, internal Markdown links, and inbound cross-repo references | `scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py` | [Check Links](https://byandell.github.io/DocumentTools/AI/prompts/check_links/) |
 | [`quarto-slides`](skills/quarto-slides/SKILL.md) | Create, style, render, and export Quarto RevealJS or `.pptx` slide decks | `assets/custom.scss`, `references/deck-template.qmd` | [Quarto Slides](https://byandell.github.io/DocumentTools/AI/prompts/quarto/) |
 | [`refactor-docs`](skills/refactor-docs/SKILL.md) | Consolidate Markdown & Just-the-Docs sites, 3-level frontmatter, and TOCs | `references/just-the-docs.md` | [Refactor Docs](https://byandell.github.io/DocumentTools/AI/prompts/refactor/), [Just-the-Docs](https://byandell.github.io/DocumentTools/AI/prompts/justthedocs/) |

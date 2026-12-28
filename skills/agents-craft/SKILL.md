@@ -32,4 +32,4 @@ description: >-
 
 ## Further Reading (Human Reference — Do Not Fetch)
 
-- [AI Agents](https://byandell.github.io/DocumentTools/AI/agents/) and [CRAFT Templates](https://byandell.github.io/DocumentTools/AI/prompts/agents_craft_templates/)
+- [AI Agents](https://byandell.github.io/DocumentTools/AI/context/agents/) and [CRAFT Templates](https://byandell.github.io/DocumentTools/AI/prompts/agents_craft_templates/)
