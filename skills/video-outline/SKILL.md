@@ -25,7 +25,7 @@ description: >-
    - Normalize rolling captions into ~30-second `[HH:MM:SS]` blocks using `python3 <skill-dir>/scripts/normalize_vtt.py <input.vtt> <output.txt>`.
    - Enforce copyright hygiene by default: add `*.vtt` and `*.txt` transcript paths to `.gitignore` and `_config.yml` `exclude:` unless the user explicitly has permission to publish verbatim transcripts.
 3. **Draft Structured Markdown Outlines**:
-   - Follow the exact top-to-bottom section order in `<skill-dir>/references/outline-template.md` (Metadata, TOC, Executive Summary, optional `<iframe>`, Speakers & Panelists with linked bold names, Timestamped Outline, Q&A, Key Themes, Organizations, Glossary, Notable Quotes, Repo Connections).
+   - Follow the exact top-to-bottom section order in `<skill-dir>/references/outline-template.md` (Executive Summary paragraph under `# H1`, TOC, optional Embedded Video `<iframe>`, Speakers & Panelists with linked bold names, Timestamped Outline, Q&A, Key Themes, Organizations, Glossary, Notable Quotes, Repo Connections, Technical Details).
    - If the user requests in-place timestamp seeking on a Just-the-Docs site, copy `<skill-dir>/assets/head_custom.html` into `_includes/head_custom.html` and add a sorted `speakers:` timeline to YAML frontmatter.
 
 ## Verification

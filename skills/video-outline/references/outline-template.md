@@ -17,10 +17,9 @@ Save durable fields to `video/transcripts/metadata.json` and delete bulky `*.inf
 
 ## 2. Top-to-Bottom Outline Section Order
 
-1. **Metadata header**: Video link, channel, upload date, duration, caption source, series navigation.
-2. **Table of Contents**: Anchor links to all `##` sections (placed above Executive Summary).
-3. **Executive Summary**: 1 concise paragraph.
-4. **Embedded Video** *(optional, Just-the-Docs)*:
+1. **Executive Summary**: 1 concise paragraph directly under `# H1` (no `## Executive Summary` heading).
+2. **Table of Contents**: Anchor links to all `##` sections (placed directly after the Executive Summary and before `## Embedded Video`).
+3. **Embedded Video** *(optional, Just-the-Docs)*:
    ```html
    <iframe id="yt-player"
      src="https://www.youtube.com/embed/<VIDEO_ID>?enablejsapi=1"
@@ -29,14 +28,15 @@ Save durable fields to `video/transcripts/metadata.json` and delete bulky `*.inf
      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
      allowfullscreen></iframe>
    ```
-5. **Speakers & Panelists**: Roles, affiliations, auto-caption spelling notes. In the `Speaker` column, link each bold speaker name to their first timestamp (`[**Name**](https://www.youtube.com/watch?v=<id>&t=<sec>s)`), keeping italic qualifiers like `*(Audience Q&A)*` outside the link.
-6. **Timestamped Outline**: Clickable deep links (`https://www.youtube.com/watch?v=<id>&t=<seconds>s`).
-7. **Q&A / Interactive Exchanges Breakdown**
-8. **Key Themes & Takeaways**
-9. **Mentioned Organizations, Programs & Resources** *(with timestamps; never invent unverified URLs)*
-10. **Acronyms & Terms Glossary**
-11. **Notable Quotes** *(lightly cleaned, with timestamps and speaker attribution)*
-12. **Connections to Repository / Project Themes**
+4. **Speakers & Panelists**: Roles, affiliations, auto-caption spelling notes. In the `Speaker` column, link each bold speaker name to their first timestamp (`[**Name**](https://www.youtube.com/watch?v=<id>&t=<sec>s)`), keeping italic qualifiers like `*(Audience Q&A)*` outside the link.
+5. **Timestamped Outline**: Clickable deep links (`https://www.youtube.com/watch?v=<id>&t=<seconds>s`).
+6. **Q&A / Interactive Exchanges Breakdown**
+7. **Key Themes & Takeaways**
+8. **Mentioned Organizations, Programs & Resources** *(with timestamps; never invent unverified URLs)*
+9. **Acronyms & Terms Glossary**
+10. **Notable Quotes** *(lightly cleaned, with timestamps and speaker attribution)*
+11. **Connections to Repository / Project Themes**
+12. **Technical Details** (`## Technical Details`): Video link, channel, upload date, duration, caption source, and series navigation (final section before footer navigation).
 
 ## 3. Optional Live Speaker Frontmatter (Pairs with `assets/head_custom.html`)
 
