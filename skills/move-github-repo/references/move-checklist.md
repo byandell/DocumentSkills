@@ -29,21 +29,23 @@ Select-String -Path (Get-ChildItem -Recurse -File | Where-Object { $_.FullName -
   -Pattern '(<old_owner>\.github\.io/<old_repo>|github\.com/<old_owner>/<old_repo>)'
 ```
 
-## 3. Post-Move Local Remote Update & Org OAuth
+## 3. Post-Move Local Remote Update (Prefer SSH)
+
+**Prefer SSH** for `origin`—especially after moving to a GitHub Organization, where HTTPS pushes commonly fail with `403` due to Org OAuth restrictions or owner-scoped fine-grained PATs:
 
 ```bash
-git remote set-url origin https://github.com/<new_owner>/<new_repo>.git
+git remote set-url origin git@github.com:<new_owner>/<new_repo>.git
 git remote -v
 ```
 
-If pushing over HTTPS to a GitHub Organization via an IDE (VS Code, Positron, RStudio, Git Credential Manager) fails with OAuth/permission errors, use one of:
+*(Optionally verify SSH authentication first with `ssh -T git@github.com`.)*
+
+### Optional HTTPS Fallback & Org OAuth Approval
+
+Only if SSH is unavailable, use HTTPS (`git remote set-url origin https://github.com/<new_owner>/<new_repo>.git`). If pushing over HTTPS to a GitHub Organization via an IDE (VS Code, Positron, RStudio, Git Credential Manager) fails with `403` / OAuth permission errors:
 
 1. **Personal GitHub Settings (fastest for org owners)**: Profile avatar → **Settings → Applications → Authorized OAuth Apps** → select your IDE/Git app → under **Organization access**, click **Grant** next to `<new_owner>`.
 2. **Organization Settings**: Open `https://github.com/organizations/<new_owner>/settings/oauth_application_policy` (**Settings → Third-party Access → OAuth application policy**) → approve pending apps or click **Remove restrictions**.
-3. **SSH Remote (bypasses OAuth entirely)**:
-   ```bash
-   git remote set-url origin git@github.com:<new_owner>/<new_repo>.git
-   ```
 
 ## 4. Legacy GitHub Pages Redirect (Option A vs. Option B)
 
