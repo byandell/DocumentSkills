@@ -20,12 +20,16 @@ description: >-
    - Confirm scenario (**A: Rename** `owner/old -> owner/new`, **B: Transfer** `old_owner/repo -> new_owner/repo`, or **C: Move personal work to Org**) and exact `old_owner`, `new_owner`, `old_repo`, `new_repo`.
    - Read `<skill-dir>/references/move-checklist.md` for single-source-of-truth configs, sync patterns, and redirect stub templates.
 2. **Audit & Update Single-Source-of-Truth Configs**:
-   - Update `_config.yml` (`url`, `baseurl`, `nav_external_links`), `config.R` (`owner`, `repo`—remove hardcoded fallback blocks), `_quarto.yml`, `.Rproj` filename, and `.github/workflows/*.yml` (replace hardcoded owner/repo with `${{ github.repository_owner }}` / `${{ github.event.repository.name }}` and include `config.R`/`_config.yml` in `on.push.paths:` if filtered).
+   - Update `_config.yml` (`url`, `baseurl`, `nav_external_links`), `config.R` (`owner`, `repo`—remove hardcoded fallback blocks), `DESCRIPTION` (`URL`, `BugReports`), `_pkgdown.yml` (`url`), `_quarto.yml`, `.Rproj` filename, and `.github/workflows/*.yml` (replace hardcoded owner/repo with `${{ github.repository_owner }}` / `${{ github.event.repository.name }}` and include `config.R`/`_config.yml` in `on.push.paths:` if filtered).
    - Update governance and link references across `*.md`, `*.qmd`, `*.R`, `*.py`, `*.yml` (case-insensitive for mixed-case GitHub Pages subdomains `tolower(owner).github.io`).
 3. **Rebuild Tracked Static Outputs**:
    - If `docs/*.html` or rendered slides are tracked in Git, recompile them (`quarto render`, `Rscript render_docs.R`, etc.) so navbars and links reflect the new identity.
 4. **Prepare Post-Move Actions for the User**:
-   - Provide exact commands to update local `git remote set-url origin ...`, optional legacy **Redirect Stub Repository** files (`index.html` + `404.html` for GitHub Pages 404 prevention), collaborator pre-invite reminder (preserves issue assignees in org moves), and optional inbound link back-tracing (via `check-links` if installed).
+   - Provide exact commands to update local `git remote set-url origin ...` and **Org OAuth approval steps** (Personal **Settings → Applications → Authorized OAuth Apps → Grant**, Org **Settings → Third-party Access → OAuth application policy**, or SSH remote fallback).
+   - Address **Deployed GitHub Pages Redirect** (GitHub Pages does not auto-redirect old `*.github.io/<old_repo>` URLs after a rename or owner transfer):
+     - **Option A — Redirect Stub Repository (`<old_owner>/<old_repo>`)**: Use when renaming a repo or transferring outside your own GitHub domain (e.g., `byandell/MafADiscovery` → `Chalab2022/MafADiscovery`). Tradeoff: creating a new stub repo disables GitHub's native code/git redirect on `github.com/<old_owner>/<old_repo>`.
+     - **Option B — User/Org Root Site Redirect (`<old_owner>/<old_owner>.github.io`)**: Use when moving to an organization you still manage (e.g., `byandell/ewing` → `byandell-syseth/ewing`). Add `<old_repo>/index.html` and a path-guarded `/<old_repo>` branch in root `404.md`/`404.html`—forwards Pages root + deep links while preserving GitHub's native code/git redirect.
+   - Include collaborator pre-invite reminder (preserves issue assignees in org moves) and optional inbound link back-tracing (via `check-links` if installed).
 
 ## Verification
 

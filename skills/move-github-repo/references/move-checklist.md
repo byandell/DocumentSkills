@@ -3,6 +3,7 @@
 ## 1. Pre-Move Config & CI/CD Checklist
 
 - **Jekyll (`_config.yml`)**: Update `url: "https://<new_owner_lower>.github.io"`, `baseurl: "/<new_repo>"`, `title`, and `nav_external_links`.
+- **R packages (`DESCRIPTION`, `_pkgdown.yml`)**: Update `URL` and `BugReports` in `DESCRIPTION`, and `url:` in `_pkgdown.yml`.
 - **R / Shiny (`config.R`)**: Centralize `GITHUB_CONFIG <- list(owner = "<new_owner>", repo = "<new_repo>", branch = "main")` and derive lowercase `pages_url`. Remove hardcoded `if (!exists("GITHUB_CONFIG"))` fallback blocks in `app.R` or `render_docs.R`; fail loudly with `stop("Missing config.R")` instead.
 - **RStudio project**: Rename `<old_repo>.Rproj` to `<new_repo>.Rproj`.
 - **GitHub Actions (`.github/workflows/*.yml`)**:
@@ -28,20 +29,36 @@ Select-String -Path (Get-ChildItem -Recurse -File | Where-Object { $_.FullName -
   -Pattern '(<old_owner>\.github\.io/<old_repo>|github\.com/<old_owner>/<old_repo>)'
 ```
 
-## 3. Post-Move Local Remote Update
+## 3. Post-Move Local Remote Update & Org OAuth
 
 ```bash
 git remote set-url origin https://github.com/<new_owner>/<new_repo>.git
 git remote -v
 ```
 
-If pushing to a GitHub Organization via IDE fails with OAuth errors, switch to SSH (`git@github.com:<new_owner>/<new_repo>.git`) or approve the OAuth app in org settings.
+If pushing over HTTPS to a GitHub Organization via an IDE (VS Code, Positron, RStudio, Git Credential Manager) fails with OAuth/permission errors, use one of:
 
-## 4. Legacy GitHub Pages Redirect Stub Repository
+1. **Personal GitHub Settings (fastest for org owners)**: Profile avatar → **Settings → Applications → Authorized OAuth Apps** → select your IDE/Git app → under **Organization access**, click **Grant** next to `<new_owner>`.
+2. **Organization Settings**: Open `https://github.com/organizations/<new_owner>/settings/oauth_application_policy` (**Settings → Third-party Access → OAuth application policy**) → approve pending apps or click **Remove restrictions**.
+3. **SSH Remote (bypasses OAuth entirely)**:
+   ```bash
+   git remote set-url origin git@github.com:<new_owner>/<new_repo>.git
+   ```
 
-GitHub Pages does **not** auto-redirect old `*.github.io/<old_repo>` URLs after a rename. Create a public repo named `<old_repo>` with GitHub Pages enabled (`main` / `/ (root)`) containing:
+## 4. Legacy GitHub Pages Redirect (Option A vs. Option B)
 
-### `index.html`
+GitHub Pages does **not** auto-redirect old `https://<old_owner_lower>.github.io/<old_repo>/` URLs after a rename or owner transfer. Choose the option matching your transfer scope:
+
+| Option | Best For | Preserves `github.com/<old_owner>/<old_repo>` Git/Code Redirect? |
+| :--- | :--- | :--- |
+| **Option A: Redirect Stub Repo** (`<old_owner>/<old_repo>`) | Repo renames or transfers **outside** your GitHub domain (e.g., `byandell/MafADiscovery` → `Chalab2022/MafADiscovery`) | **No** — creating a new repo at `<old_owner>/<old_repo>` overrides GitHub's native redirect (add a `README.md` pointing to the new repo) |
+| **Option B: User/Org Root Site** (`<old_owner>/<old_owner>.github.io`) | Transfers to an organization **still managed by you** when you already host `<old_owner>.github.io` (e.g., `byandell/ewing` → `byandell-syseth/ewing`) | **Yes** — do **not** create `<old_owner>/<old_repo>`; GitHub keeps `git clone` / `pak::pak()` redirects working |
+
+### Option A: Redirect Stub Repository (`<old_owner>/<old_repo>`)
+
+Create a public repo named `<old_repo>` under `<old_owner>` with GitHub Pages enabled (`main` / `/ (root)`) containing `index.html`, `404.html`, and a `README.md` pointing to `https://github.com/<new_owner>/<new_repo>`:
+
+#### `index.html`
 
 ```html
 <!DOCTYPE html>
@@ -61,7 +78,7 @@ GitHub Pages does **not** auto-redirect old `*.github.io/<old_repo>` URLs after 
 </html>
 ```
 
-### `404.html` (Preserves Deep Links)
+#### `404.html` (Preserves Deep Links)
 
 ```html
 <!DOCTYPE html>
@@ -81,4 +98,20 @@ GitHub Pages does **not** auto-redirect old `*.github.io/<old_repo>` URLs after 
   <p>Redirecting to <a href="https://<new_owner_lower>.github.io/<new_repo>/"><new_repo></a>...</p>
 </body>
 </html>
+```
+
+### Option B: User/Org Root Site Redirect (`<old_owner>/<old_owner>.github.io`)
+
+Do **not** create `<old_owner>/<old_repo>`. Instead, in `<old_owner>/<old_owner>.github.io`:
+
+1. Add `<old_repo>/index.html` with the same `index.html` content as Option A (handles `https://<old_owner_lower>.github.io/<old_repo>/`).
+2. Add a path-guarded redirect block to root `404.md` (Jekyll) or `404.html` (handles deep links like `/<old_repo>/articles/...` or `/<old_repo>/demos/` without affecting other 404s):
+
+```html
+<script>
+  if (window.location.pathname === "/<old_repo>" || window.location.pathname.startsWith("/<old_repo>/")) {
+    const path = window.location.pathname.slice("/<old_repo>".length);
+    window.location.replace("https://<new_owner_lower>.github.io/<new_repo>" + (path || "/") + window.location.search + window.location.hash);
+  }
+</script>
 ```
