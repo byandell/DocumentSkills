@@ -117,3 +117,24 @@ Do **not** create `<old_owner>/<old_repo>`. Instead, in `<old_owner>/<old_owner>
   }
 </script>
 ```
+
+## 5. Optional: Rename Legacy Default Branch (`master` → `main`)
+
+When migrating an older repository whose default branch is still `master`:
+
+1. **Rename on GitHub** (Web UI **Settings → Branches** → rename icon next to `master`, or via `gh` CLI; `gh api` prints the JSON branch object on success):
+
+```bash
+gh api -X POST repos/<new_owner>/<new_repo>/branches/master/rename -f new_name=main
+```
+
+2. **Sync local clone**:
+
+```bash
+git branch -m master main
+git fetch origin
+git branch -u origin/main main
+git remote set-head origin -a
+```
+
+3. **Check hardcoded references**: Scan `.github/workflows/*.yml`, `config.R`, and raw/blob links in `README.md` for `master` and update to `main` if needed.

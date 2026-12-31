@@ -29,6 +29,7 @@ description: >-
    - Address **Deployed GitHub Pages Redirect** (GitHub Pages does not auto-redirect old `*.github.io/<old_repo>` URLs after a rename or owner transfer):
      - **Option A — Redirect Stub Repository (`<old_owner>/<old_repo>`)**: Use when renaming a repo or transferring outside your own GitHub domain (e.g., `byandell/MafADiscovery` → `Chalab2022/MafADiscovery`). Tradeoff: creating a new stub repo disables GitHub's native code/git redirect on `github.com/<old_owner>/<old_repo>`.
      - **Option B — User/Org Root Site Redirect (`<old_owner>/<old_owner>.github.io`)**: Use when moving to an organization you still manage (e.g., `byandell/ewing` → `byandell-syseth/ewing`). Add `<old_repo>/index.html` and a path-guarded `/<old_repo>` branch in root `404.md`/`404.html`—forwards Pages root + deep links while preserving GitHub's native code/git redirect.
+   - If `.git/config` or remote refs still use a legacy `master` default branch, provide the optional `master` → `main` rename and local sync commands from `references/move-checklist.md` and check workflows/configs for hardcoded `master` references.
    - Include collaborator pre-invite reminder (preserves issue assignees in org moves) and optional inbound link back-tracing (via `check-links` if installed).
 
 ## Verification
